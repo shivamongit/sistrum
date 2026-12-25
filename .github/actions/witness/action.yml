@@ -38,12 +38,20 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
+        baseline="${{ inputs.baseline }}"
+        if [ ! -f "$baseline" ]; then
+          echo "::error::Sistrum baseline manifest not found at ${baseline}. Run 'sistrum baseline record' and commit .sistrum/baseline.json."
+          exit 1
+        fi
         mkdir -p .sistrum
-        ARGS=(check --baseline "${{ inputs.baseline }}")
+        ARGS=(check --baseline "$baseline")
         if [ "${{ inputs.warn-as-error }}" = "true" ]; then
           ARGS+=(--warn-as-error)
         fi
-        sistrum "${ARGS[@]}"
+        if ! sistrum "${ARGS[@]}"; then
+          echo "::error::Sistrum witness check failed. Inspect .sistrum/report.md in workflow artifacts or job logs."
+          exit 1
+        fi
     - name: Upload witness report
       if: always()
       uses: actions/upload-artifact@v4

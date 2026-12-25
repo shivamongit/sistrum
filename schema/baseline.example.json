@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "created_at": "2025-01-01T00:00:00+00:00",
+  "git": {
+    "commit": "0000000000000000000000000000000000000000",
+    "branch": "main"
+  },
+  "roots": ["specs"],
+  "files": [
+    {
+      "path": "specs/demo.rt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "notes": "Example baseline for schema validation in CI."
+}
