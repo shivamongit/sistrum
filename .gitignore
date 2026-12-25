@@ -10,4 +10,5 @@ build/
 .eggs/
 .sistrum/report.json
 .sistrum/report.md
+.sistrum/eval-report.json
 *.sarif
