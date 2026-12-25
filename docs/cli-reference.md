@@ -20,12 +20,15 @@ Build a content-addressed manifest of `.rt` / `.antt` files under configured roo
 | `--roots` | list | Config `spec_roots`, else `specs` `src` `rattle` `lib` | Directories to scan (space-separated) |
 | `--output` | path | `.sistrum/baseline.json` or config `baseline_path` | Manifest output path |
 | `--notes` | string | — | Free-text approval note stored in the manifest |
+| `--require-notes` | flag | off | Exit `1` if `--notes` missing (`require_baseline_notes` in config also enforces) |
+| `--with-closure` | flag | off | Populate `closure.edges` / `closure.files` from import heuristics |
 
 ### Exit codes
 
 | Code | Meaning |
 |------|---------|
 | `0` | Manifest written successfully |
+| `1` | `--require-notes` violated |
 | Non-zero | Not a git repository (`repo_root` failure) or other fatal error |
 
 ### Artifacts
@@ -73,6 +76,9 @@ Compare the working tree to the committed baseline: manifest drift plus optional
 | `--json` | bool | `false` | Shorthand for `--format json` on stdout |
 | `--format` | choice | `text` | Stdout: `text`, `json`, `markdown`, or `sarif` |
 | `--no-static` | bool | `false` | Skip static contract scans (manifest drift only) |
+| `--no-closure` | bool | `false` | Skip verification of `closure.files` hashes |
+| `--no-import-graph` | bool | `false` | Skip indirect import dependency heuristics |
+| `--validate-amendment-notes` | bool | config | Fail when baseline pins change vs git `HEAD` without fresh `notes` |
 | `--warn-as-error` | bool | config `warn_as_error` | Exit `1` if any finding has severity `warning` |
 
 ### Exit codes
@@ -113,6 +119,9 @@ First match wins: `./sistrum.toml`, then `./.sistrum/config.toml`. CLI flags ove
 | `baseline_path` | string | `.sistrum/baseline.json` | `--output`, `--baseline` |
 | `warn_as_error` | bool | `false` | `check --warn-as-error` |
 | `ignore_paths` | string array | `()` | — (prefix exclude, no CLI flag) |
+| `require_baseline_notes` | bool | `false` | `baseline record --require-notes` |
+| `with_closure` | bool | `false` | `baseline record --with-closure` |
+| `validate_amendment_notes` | bool | `false` | `check --validate-amendment-notes` |
 
 Example: [sistrum.toml](sistrum.toml).
 

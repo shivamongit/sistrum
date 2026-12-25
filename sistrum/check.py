@@ -51,6 +51,9 @@ def check_against_baseline(
     scan_contracts: bool = True,
     spec_roots: tuple[str, ...] | None = None,
     ignore_paths: tuple[str, ...] = (),
+    scan_closure: bool = True,
+    scan_import_graph: bool = True,
+    validate_amendment_notes: bool = False,
 ) -> Report:
     report = Report()
     if not manifest_path.is_file():
@@ -124,6 +127,23 @@ def check_against_baseline(
                         path=rel,
                     )
                 )
+
+    if scan_closure and baseline.get("closure"):
+        from sistrum.closure import check_closure
+
+        check_closure(
+            report,
+            root,
+            baseline,
+            pinned,
+            spec_roots=scan_roots,
+            scan_import_graph=scan_import_graph,
+        )
+
+    if validate_amendment_notes:
+        from sistrum.amendment import check_amendment_notes
+
+        check_amendment_notes(report, root, manifest_path, baseline)
 
     return report
 

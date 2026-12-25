@@ -1,0 +1,5 @@
+pub fn balance_max(value: i64, floor: i64) -> i64
+    ensures { result >= floor }
+{
+    if value < floor { floor } else { value }
+}

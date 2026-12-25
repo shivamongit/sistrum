@@ -1,0 +1,7 @@
+use helpers/balance
+
+pub fn apply_withdrawal(old_balance: i64, amount: i64) -> i64
+    ensures { result == old_balance - amount }
+{
+    balance_max(old_balance - amount, 0)
+}

@@ -31,7 +31,7 @@ Phases are ordered by user value and dependency. Each phase ends with tests gree
 
 ---
 
-## Phase 2 — Specification closure (in progress)
+## Phase 2 — Specification closure (shipped on `main`)
 
 **Goal:** Catch indirect weakening beyond byte-level file diffs.
 
@@ -42,9 +42,9 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 | `sistrum baseline diff` | Human-readable summary vs manifest (paths, hashes, ensures delta) | Done |
 | `scripts/verify-all.sh` + integration tests | Local gate before PR; CI `verify-all` job | Done |
 | Corpus eval harness | `tests/eval/`, `scripts/eval-corpus.sh`, per-scenario pytest | Done |
-| Closure manifest | Optional list of related `.rt` / `.antt` files per pinned root | Planned |
-| Import graph (heuristic) | Flag edits to files imported by pinned specs | Planned |
-| Amendment workflow | `baseline record --notes` required in strict CI mode | Planned |
+| Closure manifest | `closure` in baseline via `baseline record --with-closure` | Done |
+| Import graph (heuristic) | `closure_file_changed`, `imported_dependency_*` in `check` | Done |
+| Amendment workflow | `--require-notes`, `--validate-amendment-notes`, config toggles | Done |
 
 **Exit criteria:** Documented demo of helper-file change flagged when headline contract text unchanged.
 

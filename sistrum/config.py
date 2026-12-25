@@ -17,6 +17,9 @@ class ProjectConfig:
     baseline_path: str | None = None
     warn_as_error: bool = False
     ignore_paths: tuple[str, ...] = ()
+    require_baseline_notes: bool = False
+    with_closure: bool = False
+    validate_amendment_notes: bool = False
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> ProjectConfig:
@@ -32,6 +35,9 @@ class ProjectConfig:
             baseline_path=baseline_path,
             warn_as_error=warn,
             ignore_paths=ignore_paths,
+            require_baseline_notes=bool(data.get("require_baseline_notes", False)),
+            with_closure=bool(data.get("with_closure", False)),
+            validate_amendment_notes=bool(data.get("validate_amendment_notes", False)),
         )
 
 

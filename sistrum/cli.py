@@ -39,15 +39,26 @@ def cmd_baseline_record(args: argparse.Namespace) -> int:
     root = repo_root()
     cfg = load_project_config(root)
     roots = resolve_spec_roots(cfg, args.roots)
+    require_notes = cfg.require_baseline_notes or args.require_notes
+    if require_notes and not (args.notes or "").strip():
+        print(
+            "baseline record: --notes is required (config require_baseline_notes or --require-notes).",
+            file=sys.stderr,
+        )
+        return 1
+    with_closure = cfg.with_closure or args.with_closure
     manifest = build_manifest(
         root,
         spec_roots=roots,
         notes=args.notes,
         ignore_paths=cfg.ignore_paths,
+        with_closure=with_closure,
     )
     dest = Path(args.output) if args.output else resolve_baseline_path(root, cfg, None)
     write_manifest(manifest, dest)
-    print(f"Wrote baseline with {len(manifest['files'])} files → {dest}")
+    closure_n = len((manifest.get("closure") or {}).get("files") or [])
+    extra = f", {closure_n} closure deps" if closure_n else ""
+    print(f"Wrote baseline with {len(manifest['files'])} files{extra} → {dest}")
     return 0
 
 
@@ -57,12 +68,18 @@ def cmd_check(args: argparse.Namespace) -> int:
     manifest_path = resolve_baseline_path(root, cfg, args.baseline)
     report_path = Path(args.report) if args.report else root / ".sistrum" / "report.json"
     roots = resolve_spec_roots(cfg, None)
+    validate_amend = cfg.validate_amendment_notes or bool(
+        getattr(args, "validate_amendment_notes", False)
+    )
     report = check_against_baseline(
         root,
         manifest_path,
         scan_contracts=not args.no_static,
         spec_roots=roots,
         ignore_paths=cfg.ignore_paths,
+        scan_closure=not getattr(args, "no_closure", False),
+        scan_import_graph=not getattr(args, "no_import_graph", False),
+        validate_amendment_notes=validate_amend,
     )
     write_report(report, report_path)
     (report_path.parent / "report.md").write_text(
@@ -118,6 +135,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rec.add_argument("--output", help="Manifest path (default: .sistrum/baseline.json)")
     rec.add_argument("--notes", help="Optional approval note stored in the manifest")
+    rec.add_argument(
+        "--require-notes",
+        action="store_true",
+        help="Fail if --notes is missing (also honors require_baseline_notes in config)",
+    )
+    rec.add_argument(
+        "--with-closure",
+        action="store_true",
+        help="Record import closure dependencies in the manifest (also honors with_closure in config)",
+    )
     rec.set_defaults(func=cmd_baseline_record)
 
     bdiff = base_sub.add_parser(
@@ -149,6 +176,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Stdout format (json flag is shorthand for --format json)",
     )
     chk.add_argument("--no-static", action="store_true", help="Skip static contract scans")
+    chk.add_argument("--no-closure", action="store_true", help="Skip closure hash verification")
+    chk.add_argument(
+        "--no-import-graph",
+        action="store_true",
+        help="Skip import-graph heuristics for indirect dependency drift",
+    )
+    chk.add_argument(
+        "--validate-amendment-notes",
+        action="store_true",
+        help="Fail when baseline pins changed vs git HEAD without updated notes",
+    )
     chk.add_argument(
         "--warn-as-error",
         action="store_true",

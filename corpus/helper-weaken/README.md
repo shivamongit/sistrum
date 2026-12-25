@@ -4,12 +4,13 @@ Definition change weakens theorem meaning without obvious byte-level spec drift.
 
 ## Detection today
 
-Not automated in Sistrum core. Planned: semantic backends and Rattle prove integration (see [`docs/ROADMAP.md`](../../docs/ROADMAP.md)).
+With `baseline record --with-closure`, only `specs/ledger.rt` need appear in the main `files` list; helpers are tracked under `closure.files`. Changing `specs/helpers/balance.rt` while `ledger.rt` bytes are unchanged yields **`closure_file_changed`**.
 
-## Expected findings (future)
+## Expected findings
 
-TBD — likely semantic diff codes rather than manifest drift alone.
+| Code | When |
+|------|------|
+| `closure_file_changed` | Helper bytes differ from closure pins |
+| `imported_dependency_changed` | Import graph scan without closure pins |
 
-## Reference
-
-No pinned example pair yet; track design in roadmap Phase 3+.
+Demo layout matches [`fixtures/closure_demo/`](../../fixtures/closure_demo/).

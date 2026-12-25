@@ -1,0 +1,10 @@
+// Headline contract imports a helper (heuristic `use` path).
+use helpers/balance
+
+pub fn apply_withdrawal(old_balance: i64, amount: i64) -> i64
+    requires { amount > 0, old_balance >= amount }
+    ensures { result >= 0 }
+    ensures { result == old_balance - amount }
+{
+    balance_max(old_balance - amount, 0)
+}

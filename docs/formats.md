@@ -20,6 +20,7 @@ Sistrum persists approvals and check results as versioned JSON. JSON Schema defi
 | `roots` | no | string[] | Directories scanned when building the manifest |
 | `files` | yes | array | One entry per pinned spec file |
 | `notes` | no | string | Human approval context from `--notes` |
+| `closure` | no | object | Optional import closure (`edges`, `files`) from `--with-closure` |
 
 ### `files[]` entries
 
@@ -67,6 +68,12 @@ Produced by `sistrum check`. The in-memory type is `Report` with `version: 1`.
 | `spec_file_removed` | Pinned path missing from working tree |
 | `spec_file_added_unpinned` | New spec file not listed in baseline |
 | `spec_content_changed` | File bytes differ from pinned SHA-256 |
+| `closure_file_missing` | Path listed in `closure.files` missing from tree |
+| `closure_file_changed` | Closure dependency bytes differ (indirect spec surface) |
+| `imported_dependency_unpinned` | Pinned spec imports a path not in baseline or closure (warning) |
+| `imported_dependency_changed` | Imported file changed while importing pinned spec unchanged |
+| `baseline_amendment_without_notes` | Manifest pins changed vs git `HEAD` with empty `notes` |
+| `baseline_amendment_notes_unchanged` | Pins changed but `notes` identical to committed manifest |
 
 **Contract regression** (when content changed and git history available):
 

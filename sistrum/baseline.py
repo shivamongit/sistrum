@@ -104,6 +104,7 @@ def build_manifest(
     commit: str | None = None,
     notes: str | None = None,
     ignore_paths: Iterable[str] = (),
+    with_closure: bool = False,
 ) -> dict:
     commit = commit or git_rev_parse(root)
     branch = git_branch(root)
@@ -123,6 +124,12 @@ def build_manifest(
         manifest["git"]["branch"] = branch
     if notes:
         manifest["notes"] = notes
+    if with_closure:
+        from sistrum.closure import compute_closure
+
+        pinned_paths = [e.path for e in files]
+        edges, closure_files = compute_closure(root, pinned_paths, spec_roots=spec_roots)
+        manifest["closure"] = {"edges": edges, "files": closure_files}
     return manifest
 
 
