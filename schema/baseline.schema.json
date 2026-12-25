@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shivamongit/sistrum/schema/baseline.schema.json",
+  "title": "Sistrum baseline manifest",
+  "description": "Pinned approval record for Rattle contract files in a repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "created_at", "git", "files"],
+  "properties": {
+    "version": { "const": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit"],
+      "properties": {
+        "commit": { "type": "string", "minLength": 7 },
+        "branch": { "type": "string" }
+      }
+    },
+    "roots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Directories treated as trusted specification roots."
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
