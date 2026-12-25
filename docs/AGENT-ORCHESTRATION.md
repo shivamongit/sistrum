@@ -26,8 +26,20 @@ Every branch MUST:
 | Phase | Builder | Evaluator | Verifier | GitHub | Docs |
 |-------|---------|-----------|----------|--------|------|
 | **1** | — | — | witness CI | SARIF/comment actions | README polish |
-| **2** (active) | `baseline diff`, closure | corpus automation | action e2e | templates, SECURITY | architecture + CLI ref |
+| **2** (shipped) | `baseline diff`, closure | corpus automation | action e2e | templates, SECURITY | architecture + CLI ref |
 | **3** | strength backends | kill-rate benchmarks | mutation smoke | — | backend guide |
+| **4** (active) | MCP server (planned) | — | MCP smoke in CI (planned) | — | `skills/sistrum/SKILL.md`, `docs/agent-workflow.md` |
+
+### Phase 4 — Agent ergonomics (in progress)
+
+| Deliverable | Owner | Status |
+|-------------|-------|--------|
+| Agent Skill (`skills/sistrum/SKILL.md`) | Docs architect | **Done** — pin → implement → check → amend; closure + ensures invariants |
+| Agent workflow doc (`docs/agent-workflow.md`) | Docs architect | **Done** — loop diagram, finding actions, CLI vs MCP |
+| MCP tools (`witness_check`, `baseline_record`) | Builder | Planned — document in `docs/mcp.md` |
+| MCP CI smoke | Verifier | Planned |
+
+Consumer and contributor agents should load the skill from this repository (or a copy in `.cursor/skills/`) and follow [`agent-workflow.md`](agent-workflow.md). Do not weaken `ensures` or re-baseline without `--notes` and reviewer intent.
 
 ## Evaluator outputs
 

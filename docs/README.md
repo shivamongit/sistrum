@@ -27,6 +27,8 @@ The repository [README](../README.md) has the full problem table, solution diagr
 | Document | Summary |
 |----------|---------|
 | [ROADMAP](ROADMAP.md) | Phase plan and feature tracking |
+| [Agent orchestration](AGENT-ORCHESTRATION.md) | Parallel agent roles on this repo |
+| [Agent workflow](agent-workflow.md) | Witness loop for consumer/contributor agents |
 | [CONTRIBUTING](../CONTRIBUTING.md) | Style, tests, pull requests |
 
 ## Schemas (machine-readable)
