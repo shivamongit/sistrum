@@ -14,6 +14,8 @@ pytest.importorskip(
 
 from sistrum.mcp.server import (
     EXPECTED_TOOL_NAMES,
+    SERVER_DESCRIPTION,
+    SERVER_TITLE,
     create_server,
     run_baseline_diff,
     run_witness_check,
@@ -34,6 +36,25 @@ def _tool_names() -> set[str]:
 def test_mcp_registers_expected_tools() -> None:
     names = _tool_names()
     assert EXPECTED_TOOL_NAMES <= names
+
+
+def test_mcp_server_metadata_and_tool_descriptions() -> None:
+    server = create_server()
+    assert server.title == SERVER_TITLE
+    assert server.description == SERVER_DESCRIPTION
+
+    async def _list():
+        return await server.list_tools()
+
+    tools = asyncio.run(_list())
+    by_name = {t.name: t for t in tools}
+    assert all(by_name[n].description.strip() for n in EXPECTED_TOOL_NAMES)
+    notes_schema = by_name["baseline_record"].input_schema["properties"]["notes"]
+    assert "description" in notes_schema
+    assert (
+        "approval" in notes_schema["description"].lower()
+        or "amend" in notes_schema["description"].lower()
+    )
 
 
 def test_witness_check_missing_baseline_via_runner(bare_git_repo: Path) -> None:

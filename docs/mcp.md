@@ -42,7 +42,8 @@ Add a **project** or **global** MCP entry (Settings → MCP → Edit config):
     "sistrum": {
       "command": "sistrum-mcp",
       "args": [],
-      "cwd": "/absolute/path/to/your/rattle-repo"
+      "cwd": "/absolute/path/to/your/rattle-repo",
+      "description": "Sistrum witness: baseline_record, baseline_diff, witness_check for Rattle specs"
     }
   }
 }
@@ -56,7 +57,8 @@ If `sistrum-mcp` is not on `PATH`, use the module entrypoint:
     "sistrum": {
       "command": "python",
       "args": ["-m", "sistrum.mcp.server"],
-      "cwd": "/absolute/path/to/your/rattle-repo"
+      "cwd": "/absolute/path/to/your/rattle-repo",
+      "description": "Sistrum witness: baseline_record, baseline_diff, witness_check for Rattle specs"
     }
   }
 }
@@ -74,7 +76,8 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
     "sistrum": {
       "command": "sistrum-mcp",
       "args": [],
-      "cwd": "/absolute/path/to/your/rattle-repo"
+      "cwd": "/absolute/path/to/your/rattle-repo",
+      "description": "Sistrum witness: baseline_record, baseline_diff, witness_check for Rattle specs"
     }
   }
 }
