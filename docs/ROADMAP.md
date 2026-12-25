@@ -58,8 +58,8 @@ Parallel work: [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.md) — Build
 
 | Deliverable | Description | Status |
 |-------------|-------------|--------|
-| Strength score | `strength.kill_rate` in witness report when a backend runs | Planned |
-| Pluggable backends | Interface for external mutation tools (Kingsnake, rattle-specguard) | Planned |
+| Strength score | `strength.kill_rate` in witness report when a backend runs | Done (scaffolding) |
+| Pluggable backends | Interface for external mutation tools (Kingsnake, rattle-specguard) | Done (`StrengthBackend`; stub + null) |
 | Corpus automation | Each `corpus/*` scenario runs in pytest | Done (Phase 2) |
 
 **Exit criteria:** One backend integrated behind `--strength` (opt-in); score appears in JSON report.

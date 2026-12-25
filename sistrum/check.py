@@ -13,6 +13,7 @@ from sistrum.baseline import (
     sha256_file,
 )
 from sistrum.scans.static import extract_ensures_blocks, scan_source
+from sistrum.strength.backends import StrengthResult
 
 
 @dataclass
@@ -29,6 +30,7 @@ class Report:
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     verdict: str = "pass"
     findings: list[Finding] = field(default_factory=list)
+    strength: StrengthResult | None = None
 
     def add(self, finding: Finding) -> None:
         self.findings.append(finding)
@@ -36,12 +38,15 @@ class Report:
             self.verdict = "fail"
 
     def to_dict(self) -> dict:
-        return {
+        payload = {
             "version": self.version,
             "created_at": self.created_at,
             "verdict": self.verdict,
             "findings": [asdict(f) for f in self.findings],
         }
+        if self.strength is not None:
+            payload["strength"] = self.strength.to_dict()
+        return payload
 
 
 def check_against_baseline(
@@ -146,6 +151,27 @@ def check_against_baseline(
         check_amendment_notes(report, root, manifest_path, baseline)
 
     return report
+
+
+def pinned_spec_paths(manifest_path: Path) -> tuple[str, ...]:
+    if not manifest_path.is_file():
+        return ()
+    baseline = load_manifest(manifest_path)
+    return tuple(sorted(str(item["path"]) for item in baseline.get("files", [])))
+
+
+def apply_strength(
+    report: Report,
+    backend: object,
+    root: Path,
+    manifest_path: Path,
+) -> None:
+    from sistrum.strength.backends import StrengthBackend
+
+    if not isinstance(backend, StrengthBackend):
+        return
+    paths = pinned_spec_paths(manifest_path)
+    report.strength = backend.measure(root, paths)
 
 
 def _contract_regression(

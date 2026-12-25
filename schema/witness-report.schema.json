@@ -23,6 +23,16 @@
           "path": { "type": "string" }
         }
       }
+    },
+    "strength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend"],
+      "properties": {
+        "backend": { "type": "string", "minLength": 1 },
+        "kill_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "notes": { "type": "string" }
+      }
     }
   }
 }
