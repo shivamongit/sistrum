@@ -54,11 +54,11 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 
 **Goal:** Measure whether contracts exclude realistic bugs.
 
-| Deliverable | Description |
-|-------------|-------------|
-| Strength score | `strength.kill_rate` in witness report when a backend runs |
-| Pluggable backends | Interface for external mutation tools (Kingsnake, rattle-specguard) |
-| Corpus automation | Each `corpus/*` scenario runs in pytest |
+| Deliverable | Description | Status |
+|-------------|-------------|--------|
+| Strength score | `strength.kill_rate` in witness report when a backend runs | Planned |
+| Pluggable backends | Interface for external mutation tools (Kingsnake, rattle-specguard) | Planned |
+| Corpus automation | Each `corpus/*` scenario runs in pytest | Done (Phase 2) |
 
 **Exit criteria:** One backend integrated behind `--strength` (opt-in); score appears in JSON report.
 
