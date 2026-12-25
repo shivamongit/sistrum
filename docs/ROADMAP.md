@@ -37,12 +37,14 @@ Phases are ordered by user value and dependency. Each phase ends with tests gree
 
 Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.md) (Builder, Evaluator, Verifier, GitHub steward, Docs architect).
 
-| Deliverable | Description |
-|-------------|-------------|
+| Deliverable | Description | Status |
+|-------------|-------------|--------|
 | `sistrum baseline diff` | Human-readable summary vs manifest (paths, hashes, ensures delta) | Done |
-| Closure manifest | Optional list of related `.rt` / `.antt` files per pinned root |
-| Import graph (heuristic) | Flag edits to files imported by pinned specs |
-| Amendment workflow | `baseline record --notes` required in strict CI mode |
+| `scripts/verify-all.sh` + integration tests | Local gate before PR; CI `verify-all` job | Done |
+| Corpus eval harness | `tests/eval/`, `scripts/eval-corpus.sh`, per-scenario pytest | Done |
+| Closure manifest | Optional list of related `.rt` / `.antt` files per pinned root | Planned |
+| Import graph (heuristic) | Flag edits to files imported by pinned specs | Planned |
+| Amendment workflow | `baseline record --notes` required in strict CI mode | Planned |
 
 **Exit criteria:** Documented demo of helper-file change flagged when headline contract text unchanged.
 
