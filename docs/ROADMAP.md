@@ -16,16 +16,16 @@ Phases are ordered by user value and dependency. Each phase ends with tests gree
 
 ---
 
-## Phase 1 — CI integration & reporting (in progress)
+## Phase 1 — CI integration & reporting (shipped on `main`)
 
 **Goal:** Make witness results visible in the PR workflow without reading logs.
 
-| Deliverable | Description |
-|-------------|-------------|
-| SARIF export | `--format sarif` and `.sistrum/report.sarif` for GitHub Code Scanning |
-| PR comment action | Post `report.md` summary on pull requests (collapsible) |
-| Dogfood witness | This repo pins `examples/` baseline; CI runs `sistrum check` on PRs |
-| Witness report schema | Versioned `schema/witness-report.schema.json` |
+| Deliverable | Description | Status |
+|-------------|-------------|--------|
+| SARIF export | `--format sarif` and `.sistrum/report.sarif` for GitHub Code Scanning | Done |
+| PR comment action | Post `report.md` summary on pull requests (collapsible) | Done |
+| Dogfood witness | This repo pins `examples/specs/` baseline; CI runs `sistrum check` on PRs | Done |
+| Witness report schema | Versioned `schema/witness-report.schema.json` | Done |
 
 **Exit criteria:** A Rattle maintainer sees pass/fail and findings in the PR UI.
 
