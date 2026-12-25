@@ -9,7 +9,9 @@ description = "Approved-contract witness for Rattle — detect specification dri
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
-authors = [{ name = "Shivam Shasheesh" }]
+authors = [
+  { name = "Shivam Shasheesh", email = "60641065+shivamongit@users.noreply.github.com" },
+]
 keywords = ["rattle", "formal-verification", "contracts", "sistrum"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -19,6 +21,11 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = []
+
+[project.urls]
+Home = "https://github.com/shivamongit/sistrum"
+Repository = "https://github.com/shivamongit/sistrum"
+Issues = "https://github.com/shivamongit/sistrum/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]

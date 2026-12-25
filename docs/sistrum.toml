@@ -1,0 +1,13 @@
+# Example Sistrum project configuration.
+# Place as ./sistrum.toml or ./.sistrum/config.toml (first match wins).
+
+spec_roots = ["specs", "src", "rattle", "lib"]
+
+# Relative to the repository root; used by `sistrum check` and `baseline record`.
+baseline_path = ".sistrum/baseline.json"
+
+# Treat static contract warnings as a failing exit code (CI strict mode).
+warn_as_error = false
+
+# Path prefixes excluded from scans (globs planned; prefixes for now).
+ignore_paths = ["vendor/", "fixtures/"]
