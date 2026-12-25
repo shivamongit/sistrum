@@ -85,20 +85,16 @@ Manifest schema: [`schema/baseline.schema.json`](schema/baseline.schema.json).
 
 ## Configuration
 
-Today, roots and manifest paths are passed on the CLI (`--roots`, `--output`, `--baseline`). A repository-level `sistrum.toml` is planned so consumers can declare defaults once:
+Optional project file at `./sistrum.toml` or `./.sistrum/config.toml` (first match wins). CLI flags override file values.
 
 ```toml
-# Planned (not required in 0.1.0)
-[baseline]
-roots = ["specs", "src"]
-manifest = ".sistrum/baseline.json"
-
-[check]
+spec_roots = ["specs", "src", "rattle", "lib"]
+baseline_path = ".sistrum/baseline.json"
 warn_as_error = false
-static_scan = true
+ignore_paths = ["vendor/", "fixtures/"]
 ```
 
-Until `sistrum.toml` ships, use the flags documented in `sistrum baseline record --help` and `sistrum check --help`. Default scan roots when omitted: `specs`, `src`, `rattle`, `lib`.
+Full example: [`docs/sistrum.toml`](docs/sistrum.toml). See `sistrum baseline record --help` and `sistrum check --help` for flags.
 
 ## Workflow
 
