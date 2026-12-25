@@ -1,0 +1,93 @@
+# Roadmap
+
+Phases are ordered by user value and dependency. Each phase ends with tests green and documented CLI/CI behavior.
+
+## Phase 0 — Foundation (shipped `0.1.0`)
+
+- [x] Baseline manifest (`.sistrum/baseline.json`) with content hashes
+- [x] `sistrum baseline record` / `sistrum check`
+- [x] Static contract signals (`ensures` removal, vacuity heuristics, proof escapes)
+- [x] JSON + Markdown witness reports
+- [x] `sistrum.toml` project configuration
+- [x] Reusable GitHub Action `witness`
+- [x] CI, schema validation, contributor docs
+
+**Exit criteria:** Consumer Rattle repo can pin specs and fail PRs on drift.
+
+---
+
+## Phase 1 — CI integration & reporting (in progress)
+
+**Goal:** Make witness results visible in the PR workflow without reading logs.
+
+| Deliverable | Description |
+|-------------|-------------|
+| SARIF export | `--format sarif` and `.sistrum/report.sarif` for GitHub Code Scanning |
+| PR comment action | Post `report.md` summary on pull requests (collapsible) |
+| Dogfood witness | This repo pins `examples/` baseline; CI runs `sistrum check` on PRs |
+| Witness report schema | Versioned `schema/witness-report.schema.json` |
+
+**Exit criteria:** A Rattle maintainer sees pass/fail and findings in the PR UI.
+
+---
+
+## Phase 2 — Specification closure
+
+**Goal:** Catch indirect weakening beyond byte-level file diffs.
+
+| Deliverable | Description |
+|-------------|-------------|
+| `sistrum baseline diff` | Human-readable summary vs manifest (paths, hashes, ensures delta) |
+| Closure manifest | Optional list of related `.rt` / `.antt` files per pinned root |
+| Import graph (heuristic) | Flag edits to files imported by pinned specs |
+| Amendment workflow | `baseline record --notes` required in strict CI mode |
+
+**Exit criteria:** Documented demo of helper-file change flagged when headline contract text unchanged.
+
+---
+
+## Phase 3 — Specification strength
+
+**Goal:** Measure whether contracts exclude realistic bugs.
+
+| Deliverable | Description |
+|-------------|-------------|
+| Strength score | `strength.kill_rate` in witness report when a backend runs |
+| Pluggable backends | Interface for external mutation tools (Kingsnake, rattle-specguard) |
+| Corpus automation | Each `corpus/*` scenario runs in pytest |
+
+**Exit criteria:** One backend integrated behind `--strength` (opt-in); score appears in JSON report.
+
+---
+
+## Phase 4 — Agent ergonomics
+
+**Goal:** Coding agents adopt the witness loop by default.
+
+| Deliverable | Description |
+|-------------|-------------|
+| Agent Skill | `skills/sistrum/SKILL.md` — pin → implement → check → amend |
+| MCP tools | `witness_check`, `baseline_record` (stdio server) |
+| Editor snippets | Baseline amend checklist in `docs/` |
+
+**Exit criteria:** Skill documented; MCP smoke test in CI.
+
+---
+
+## Phase 5 — Release engineering
+
+| Deliverable | Description |
+|-------------|-------------|
+| PyPI publish | Trusted publishing workflow |
+| Semver policy | When baseline schema or report format breaks |
+| Changelog | `CHANGELOG.md` from tagged releases |
+
+**Exit criteria:** `pip install sistrum` from PyPI; tagged `v0.2.0` after Phase 1–2 land.
+
+---
+
+## Non-goals (for now)
+
+- Running the Rattle prover inside Sistrum
+- Certifying that specifications match real-world intent
+- Replacing AnTT or compiler proof obligations
