@@ -7,6 +7,7 @@ from pathlib import Path
 
 from sistrum import __version__
 from sistrum.baseline import build_manifest, repo_root, write_manifest
+from sistrum.baseline_diff import compute_baseline_diff, format_baseline_diff
 from sistrum.check import check_against_baseline, write_report
 from sistrum.config import (
     load_project_config,
@@ -16,6 +17,22 @@ from sistrum.config import (
 )
 from sistrum.report_md import report_to_markdown
 from sistrum.report_sarif import report_to_sarif, write_sarif_report
+
+
+def cmd_baseline_diff(args: argparse.Namespace) -> int:
+    root = repo_root()
+    cfg = load_project_config(root)
+    manifest_path = resolve_baseline_path(root, cfg, args.baseline)
+    roots = resolve_spec_roots(cfg, None)
+    diff = compute_baseline_diff(
+        root,
+        manifest_path,
+        at_commit=args.at_commit,
+        spec_roots=roots,
+        ignore_paths=cfg.ignore_paths,
+    )
+    print(format_baseline_diff(diff, manifest_path=manifest_path))
+    return 1 if diff.has_drift else 0
 
 
 def cmd_baseline_record(args: argparse.Namespace) -> int:
@@ -102,6 +119,24 @@ def build_parser() -> argparse.ArgumentParser:
     rec.add_argument("--output", help="Manifest path (default: .sistrum/baseline.json)")
     rec.add_argument("--notes", help="Optional approval note stored in the manifest")
     rec.set_defaults(func=cmd_baseline_record)
+
+    bdiff = base_sub.add_parser(
+        "diff",
+        help="Human-readable drift summary vs the baseline manifest (exit 1 on drift)",
+        description=(
+            "Compare the working tree (or --commit) to .sistrum/baseline.json. "
+            "Prints paths added/removed/changed, sha256 old→new per file, and ensures "
+            "block deltas for changed .rt files. Read-only; does not write reports."
+        ),
+    )
+    bdiff.add_argument("--baseline", help="Path to baseline.json")
+    bdiff.add_argument(
+        "--commit",
+        dest="at_commit",
+        metavar="REV",
+        help="Compare spec files at this git revision instead of the working tree",
+    )
+    bdiff.set_defaults(func=cmd_baseline_diff)
 
     chk = sub.add_parser("check", help="Compare working tree to the baseline manifest")
     chk.add_argument("--baseline", help="Path to baseline.json")

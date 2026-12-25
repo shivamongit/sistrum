@@ -39,7 +39,7 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 
 | Deliverable | Description |
 |-------------|-------------|
-| `sistrum baseline diff` | Human-readable summary vs manifest (paths, hashes, ensures delta) |
+| `sistrum baseline diff` | Human-readable summary vs manifest (paths, hashes, ensures delta) | Done |
 | Closure manifest | Optional list of related `.rt` / `.antt` files per pinned root |
 | Import graph (heuristic) | Flag edits to files imported by pinned specs |
 | Amendment workflow | `baseline record --notes` required in strict CI mode |

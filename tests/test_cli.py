@@ -21,6 +21,12 @@ def test_cli_baseline_record_help_exits_zero() -> None:
     assert exc.value.code == 0
 
 
+def test_cli_baseline_diff_help_exits_zero() -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["baseline", "diff", "--help"])
+    assert exc.value.code == 0
+
+
 def test_cli_version_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as exc:
         main(["--version"])

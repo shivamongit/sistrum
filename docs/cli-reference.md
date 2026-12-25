@@ -38,6 +38,28 @@ Stdout prints: `Wrote baseline with N files → <path>`.
 
 ---
 
+## `sistrum baseline diff`
+
+Read-only drift summary vs the pinned manifest (no report files written). Useful in review before running `check`.
+
+### Flags
+
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--baseline` | path | Config `baseline_path` or `.sistrum/baseline.json` | Baseline manifest to compare against |
+| `--commit` | rev | — | Compare spec files at this git revision instead of the working tree |
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | No drift (tree or `--commit` matches manifest hashes) |
+| `1` | Drift: added/removed/changed files, missing manifest, or ensures blocks removed from changed files |
+
+Stdout lists `+` / `-` / `~` paths, truncated SHA-256 for changes, and **Ensures delta** sections when `ensures` blocks differ.
+
+---
+
 ## `sistrum check`
 
 Compare the working tree to the committed baseline: manifest drift plus optional static contract scans.
@@ -101,6 +123,7 @@ Example: [sistrum.toml](sistrum.toml).
 | Command | Purpose |
 |---------|---------|
 | `sistrum baseline record` | Create or refresh approved baseline manifest |
+| `sistrum baseline diff` | Human-readable manifest drift (read-only) |
 | `sistrum check` | Witness check against manifest + optional static scans |
 
-Subcommand help: `sistrum baseline --help`, `sistrum check --help`, `sistrum baseline record --help`.
+Subcommand help: `sistrum baseline --help`, `sistrum check --help`, `sistrum baseline record --help`, `sistrum baseline diff --help`.
