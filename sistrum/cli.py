@@ -6,16 +6,28 @@ import sys
 from pathlib import Path
 
 from sistrum import __version__
-from sistrum.baseline import build_manifest, default_manifest_path, repo_root, write_manifest
+from sistrum.baseline import build_manifest, repo_root, write_manifest
 from sistrum.check import check_against_baseline, write_report
+from sistrum.config import (
+    load_project_config,
+    resolve_baseline_path,
+    resolve_spec_roots,
+    resolve_warn_as_error,
+)
 from sistrum.report_md import report_to_markdown
 
 
 def cmd_baseline_record(args: argparse.Namespace) -> int:
     root = repo_root()
-    roots = tuple(args.roots) if args.roots else ("specs", "src", "rattle", "lib")
-    manifest = build_manifest(root, spec_roots=roots, notes=args.notes)
-    dest = Path(args.output) if args.output else default_manifest_path(root)
+    cfg = load_project_config(root)
+    roots = resolve_spec_roots(cfg, args.roots)
+    manifest = build_manifest(
+        root,
+        spec_roots=roots,
+        notes=args.notes,
+        ignore_paths=cfg.ignore_paths,
+    )
+    dest = Path(args.output) if args.output else resolve_baseline_path(root, cfg, None)
     write_manifest(manifest, dest)
     print(f"Wrote baseline with {len(manifest['files'])} files → {dest}")
     return 0
@@ -23,9 +35,17 @@ def cmd_baseline_record(args: argparse.Namespace) -> int:
 
 def cmd_check(args: argparse.Namespace) -> int:
     root = repo_root()
-    manifest_path = Path(args.baseline) if args.baseline else default_manifest_path(root)
+    cfg = load_project_config(root)
+    manifest_path = resolve_baseline_path(root, cfg, args.baseline)
     report_path = Path(args.report) if args.report else root / ".sistrum" / "report.json"
-    report = check_against_baseline(root, manifest_path, scan_contracts=not args.no_static)
+    roots = resolve_spec_roots(cfg, None)
+    report = check_against_baseline(
+        root,
+        manifest_path,
+        scan_contracts=not args.no_static,
+        spec_roots=roots,
+        ignore_paths=cfg.ignore_paths,
+    )
     write_report(report, report_path)
     (report_path.parent / "report.md").write_text(
         report_to_markdown(report),
@@ -48,7 +68,9 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     if report.verdict == "fail":
         return 1
-    if args.warn_as_error and any(f.severity == "warning" for f in report.findings):
+    if resolve_warn_as_error(cfg, args.warn_as_error) and any(
+        f.severity == "warning" for f in report.findings
+    ):
         return 1
     return 0
 
@@ -71,7 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     rec.add_argument(
         "--roots",
         nargs="+",
-        help="Directories to scan (default: specs src rattle lib)",
+        help="Directories to scan (default: specs src rattle lib, or sistrum.toml spec_roots)",
     )
     rec.add_argument("--output", help="Manifest path (default: .sistrum/baseline.json)")
     rec.add_argument("--notes", help="Optional approval note stored in the manifest")

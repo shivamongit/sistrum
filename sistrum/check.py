@@ -5,8 +5,14 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sistrum.baseline import file_digest_map, iter_spec_files, load_manifest, sha256_file
-from sistrum.contracts import extract_ensures_blocks, scan_source
+from sistrum.baseline import (
+    DEFAULT_ROOTS,
+    file_digest_map,
+    iter_spec_files,
+    load_manifest,
+    sha256_file,
+)
+from sistrum.scans.static import extract_ensures_blocks, scan_source
 
 
 @dataclass
@@ -43,6 +49,8 @@ def check_against_baseline(
     manifest_path: Path,
     *,
     scan_contracts: bool = True,
+    spec_roots: tuple[str, ...] | None = None,
+    ignore_paths: tuple[str, ...] = (),
 ) -> Report:
     report = Report()
     if not manifest_path.is_file():
@@ -58,9 +66,13 @@ def check_against_baseline(
 
     baseline = load_manifest(manifest_path)
     pinned = file_digest_map(baseline)
-    roots = tuple(baseline.get("roots") or ())
+    manifest_roots = tuple(baseline.get("roots") or ())
+    scan_roots = manifest_roots or spec_roots or DEFAULT_ROOTS
 
-    current_files = {str(p).replace("\\", "/") for p in iter_spec_files(root, roots or ("specs",))}
+    current_files = {
+        str(p).replace("\\", "/")
+        for p in iter_spec_files(root, scan_roots, ignore_paths=ignore_paths)
+    }
     pinned_files = set(pinned.keys())
 
     for path in sorted(pinned_files - current_files):

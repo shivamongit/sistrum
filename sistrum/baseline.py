@@ -50,7 +50,21 @@ def git_branch(root: Path) -> str | None:
         return None
 
 
-def iter_spec_files(root: Path, roots: Iterable[str]) -> list[Path]:
+def path_is_ignored(rel: str, ignore_paths: Iterable[str]) -> bool:
+    norm = rel.replace("\\", "/")
+    for prefix in ignore_paths:
+        p = prefix.replace("\\", "/").rstrip("/")
+        if norm == p or norm.startswith(p + "/"):
+            return True
+    return False
+
+
+def iter_spec_files(
+    root: Path,
+    roots: Iterable[str],
+    *,
+    ignore_paths: Iterable[str] = (),
+) -> list[Path]:
     seen: set[Path] = set()
     candidates: list[Path] = []
     for r in roots:
@@ -66,7 +80,11 @@ def iter_spec_files(root: Path, roots: Iterable[str]) -> list[Path]:
             if resolved in seen:
                 continue
             seen.add(resolved)
-            candidates.append(path.relative_to(root))
+            rel = path.relative_to(root)
+            rel_str = str(rel).replace("\\", "/")
+            if path_is_ignored(rel_str, ignore_paths):
+                continue
+            candidates.append(rel)
     return sorted(candidates, key=lambda p: str(p))
 
 
@@ -84,11 +102,12 @@ def build_manifest(
     spec_roots: tuple[str, ...] = DEFAULT_ROOTS,
     commit: str | None = None,
     notes: str | None = None,
+    ignore_paths: Iterable[str] = (),
 ) -> dict:
     commit = commit or git_rev_parse(root)
     branch = git_branch(root)
     files: list[FileEntry] = []
-    for rel in iter_spec_files(root, spec_roots):
+    for rel in iter_spec_files(root, spec_roots, ignore_paths=ignore_paths):
         digest = sha256_file(root / rel)
         files.append(FileEntry(path=str(rel).replace("\\", "/"), sha256=digest))
 
