@@ -2,6 +2,8 @@
 
 Sistrum is a Python package with a CLI, optional project configuration, baseline manifests, a witness check pipeline, and report formatters. It runs in consumer Rattle repositories and does not invoke the Rattle prover.
 
+For verification obligations, weakening approximations, and witness soundness claims, see [Formal specification](formal-spec.md). For adversary assumptions when agents edit specs or baselines, see [Threat model](THREAT-MODEL.md).
+
 ## Context (C4 level 1)
 
 ```mermaid
@@ -112,6 +114,47 @@ Shared constants (`DEFAULT_ROOTS`, manifest filename) live in `baseline.py`. The
 
 Treat `baseline.json` as part of the trusted computing base (TCB) for CI: changes should go through the same review as contract changes.
 
+## Check pipeline (sequence)
+
+```mermaid
+sequenceDiagram
+  participant CI as CI or developer
+  participant CLI as sistrum.cli
+  participant CFG as config
+  participant BASE as baseline
+  participant CHK as check
+  participant SCAN as scans.static
+  participant CLO as closure
+  participant GIT as git
+  participant OUT as report writers
+
+  CI->>CLI: check
+  CLI->>CFG: load sistrum.toml
+  CLI->>BASE: load baseline.json
+  alt manifest missing
+    CHK-->>OUT: missing_baseline
+  else manifest present
+    CHK->>BASE: iter_spec_files, digest map
+    CHK->>CHK: drift: removed / unpinned / bytes changed
+    opt content changed and git available
+      CHK->>GIT: show baseline commit:path
+      GIT-->>CHK: prior ensures blocks
+      CHK->>CHK: ensures_clause_removed
+    end
+    opt static scans enabled
+      CHK->>SCAN: scan_source per spec file
+      SCAN-->>CHK: vacuity / proof_escape flags
+    end
+    opt closure in manifest
+      CHK->>CLO: closure_file hash compare
+      CHK->>CLO: import graph heuristics
+    end
+    CHK-->>CLI: Report verdict + findings
+  end
+  CLI->>OUT: report.json, report.md, report.sarif
+  OUT-->>CI: exit code (strict mode)
+```
+
 ## Data flow: `check`
 
 1. Resolve repository root (walk parents for `.git`).
@@ -121,7 +164,8 @@ Treat `baseline.json` as part of the trusted computing base (TCB) for CI: change
 5. Diff pinned vs current: removed, added unpinned, content changed (SHA-256).
 6. On content change: optional `ensures_clause_removed` via baseline commit.
 7. If static scans enabled: `scan_source` per file for escape/vacuity flags.
-8. Write `report.json`, `report.md`, `report.sarif`; return exit code from verdict and strict mode.
+8. If `closure` present: verify closure digests; optional import-graph warnings.
+9. Write `report.json`, `report.md`, `report.sarif`; return exit code from verdict and strict mode.
 
 ## Extension points
 

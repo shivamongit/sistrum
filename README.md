@@ -68,3 +68,5 @@ Rattle is Anthropic’s research preview. Sistrum is an independent community pr
 **Maintainer:** [Shivam Shasheesh](https://github.com/shivamongit) ([@shivamongit](https://github.com/shivamongit))
 
 Apache-2.0 — see [LICENSE](LICENSE).
+
+Formal witness obligations and soundness scope: [docs/formal-spec.md](docs/formal-spec.md).

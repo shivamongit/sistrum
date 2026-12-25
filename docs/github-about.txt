@@ -1,0 +1,1 @@
+Approved-contract witness for Rattle repositories — pin .rt/.antt specs in git and fail CI on drift, weakened ensures, and closure/import changes before a green build is trusted.
