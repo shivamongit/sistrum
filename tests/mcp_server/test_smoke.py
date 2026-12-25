@@ -7,7 +7,10 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("mcp")
+pytest.importorskip(
+    "mcp.server.mcpserver",
+    reason="Install sistrum with the mcp extra: pip install '.[mcp]'",
+)
 
 from sistrum.mcp.server import (
     EXPECTED_TOOL_NAMES,

@@ -58,7 +58,7 @@ jobs:
       - name: Install with MCP extra
         run: pip install -e ".[dev,mcp]"
       - name: MCP smoke tests
-        run: python -m pytest tests/mcp -q
+        run: python -m pytest tests/mcp_server -q
 
   validate-schema:
     runs-on: ubuntu-latest
