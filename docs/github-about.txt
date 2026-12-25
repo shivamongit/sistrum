@@ -1,1 +1,7 @@
-Approved-contract witness for Rattle repositories — pin .rt/.antt specs in git and fail CI on drift, weakened ensures, and closure/import changes before a green build is trusted.
+# GitHub repository About (copy manually)
+
+## One-line (short description)
+Approved-contract witness for Rattle — pin specs in git, catch drift in CI.
+
+## Description
+Pins approved .rt / .antt specification bytes in baseline.json and runs witness checks on every change. Surfaces manifest drift, removed ensures, vacuous contracts, and closure/import helper changes so a green build is not trusted on stale or weakened specs. Complements Rattle prove; does not replace it.
