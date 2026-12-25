@@ -68,11 +68,12 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 
 **Goal:** Coding agents adopt the witness loop by default.
 
-| Deliverable | Description |
-|-------------|-------------|
-| Agent Skill | `skills/sistrum/SKILL.md` — pin → implement → check → amend |
-| MCP tools | `witness_check`, `baseline_record` (stdio server) |
-| Editor snippets | Baseline amend checklist in `docs/` |
+| Deliverable | Description | Status |
+|-------------|-------------|--------|
+| Agent Skill | `skills/sistrum/SKILL.md` — pin → implement → check → amend | Done |
+| Agent workflow | `docs/agent-workflow.md` — loop, failure codes, MCP guidance | Done |
+| MCP tools | `witness_check`, `baseline_record` (stdio server) | Planned |
+| Editor snippets | Baseline amend checklist in `docs/` | Done (`agent-workflow.md`) |
 
 **Exit criteria:** Skill documented; MCP smoke test in CI.
 
