@@ -21,6 +21,8 @@ jobs:
         run: python -m ruff format --check sistrum tests
       - name: Pytest
         run: python -m pytest -q
+      - name: Eval corpus
+        run: bash scripts/eval-corpus.sh
 
   witness:
     runs-on: ubuntu-latest

@@ -1,0 +1,5 @@
+pub fn always_ok() -> bool
+    ensures { result.now ≡ result.now }
+{
+    true
+}
