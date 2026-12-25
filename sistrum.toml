@@ -1,0 +1,6 @@
+# Sistrum dogfood: pin documentation example contracts.
+spec_roots = ["examples/specs"]
+
+baseline_path = ".sistrum/baseline.json"
+
+ignore_paths = ["fixtures/"]

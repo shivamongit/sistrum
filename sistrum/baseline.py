@@ -23,7 +23,8 @@ class FileEntry:
 def repo_root(start: Path | None = None) -> Path:
     cwd = start or Path.cwd()
     for parent in [cwd, *cwd.parents]:
-        if (parent / ".git").is_dir():
+        git = parent / ".git"
+        if git.is_dir() or git.is_file():
             return parent
     raise SystemExit("Not inside a git repository.")
 
