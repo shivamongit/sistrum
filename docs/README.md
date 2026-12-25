@@ -20,6 +20,8 @@ The repository [README](../README.md) has the full problem table, solution diagr
 | [CLI reference](cli-reference.md) | `baseline record`, `check`, global flags, exit codes, output paths |
 | [Formats](formats.md) | `baseline.json`, `report.json`, SARIF, JSON Schema IDs |
 | [Architecture](architecture.md) | System context, modules, trust boundaries, extensions |
+| [Formal specification](formal-spec.md) | Specification surface, weakening, witness soundness, closure |
+| [Threat model](THREAT-MODEL.md) | Agent adversary, in-scope vs out-of-scope mitigations |
 | [Example `sistrum.toml`](sistrum.toml) | Project configuration template |
 
 ## Project meta

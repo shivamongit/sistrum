@@ -132,3 +132,5 @@ bash scripts/verify-all.sh   # ruff, pytest, dogfood witness
 **Maintainer:** [Shivam Shasheesh](https://github.com/shivamongit) ([@shivamongit](https://github.com/shivamongit))
 
 Apache-2.0 — see [LICENSE](LICENSE).
+
+Formal witness obligations and soundness scope: [docs/formal-spec.md](docs/formal-spec.md).

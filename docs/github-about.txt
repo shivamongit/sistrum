@@ -1,10 +1,13 @@
-# Paste into GitHub repo → Settings → General → About
+# GitHub repository About (paste in Settings → General → About)
 
-Description (short):
-Approved-contract witness for Rattle: pin reviewed .rt/.antt specs and fail CI on drift before you trust a green proof.
+## One-line (short description)
+Specification assurance for Rattle: pin reviewed .rt/.antt specs and fail CI on drift before you trust a green proof.
 
-Website:
+## Description
+Pins approved `.rt` / `.antt` specification bytes in `baseline.json` and runs witness checks on every change. Surfaces manifest drift, removed `ensures`, vacuous contracts, and closure/import helper changes so a green proof is not trusted on stale or weakened specs. Complements Rattle prove; does not replace it.
+
+## Website
 https://github.com/shivamongit/sistrum#readme
 
-Topics (suggested):
+## Topics (suggested)
 rattle, formal-verification, specification, static-analysis, github-actions, python
