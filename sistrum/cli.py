@@ -15,6 +15,7 @@ from sistrum.config import (
     resolve_warn_as_error,
 )
 from sistrum.report_md import report_to_markdown
+from sistrum.report_sarif import report_to_sarif, write_sarif_report
 
 
 def cmd_baseline_record(args: argparse.Namespace) -> int:
@@ -51,6 +52,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         report_to_markdown(report),
         encoding="utf-8",
     )
+    write_sarif_report(report, report_path.parent / "report.sarif")
 
     if args.json:
         args.format = "json"
@@ -60,6 +62,8 @@ def cmd_check(args: argparse.Namespace) -> int:
         print(report_to_markdown(report))
     elif fmt == "json":
         print(json.dumps(report.to_dict(), indent=2))
+    elif fmt == "sarif":
+        print(json.dumps(report_to_sarif(report), indent=2))
     else:
         print(f"Verdict: {report.verdict}")
         for f in report.findings:
@@ -105,7 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     chk.add_argument("--json", action="store_true", help="Print full JSON report to stdout")
     chk.add_argument(
         "--format",
-        choices=("text", "json", "markdown"),
+        choices=("text", "json", "markdown", "sarif"),
         default="text",
         help="Stdout format (json flag is shorthand for --format json)",
     )

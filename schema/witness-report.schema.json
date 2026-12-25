@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shivamongit/sistrum/schema/witness-report.schema.json",
+  "title": "Sistrum witness report",
+  "description": "Machine-readable output of sistrum check (report.json version 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "created_at", "verdict", "findings"],
+  "properties": {
+    "version": { "const": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "verdict": { "enum": ["pass", "fail"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "code", "message"],
+        "properties": {
+          "severity": { "enum": ["error", "warning", "info"] },
+          "code": { "type": "string", "minLength": 1 },
+          "message": { "type": "string" },
+          "path": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ Sistrum is a Python package with a CLI, project configuration, baseline manifest
 | `sistrum.scans.static` | Contract heuristics (vacuous ensures, proof escapes, `ensures` extraction) |
 | `sistrum.contracts` | Stable re-exports from `scans.static` |
 | `sistrum.report_md` | Markdown rendering for witness reports |
+| `sistrum.report_sarif` | SARIF 2.1.0 export for GitHub Code Scanning |
 
 Shared constants (default roots, manifest filename) live in `baseline.py`. The JSON report shape is versioned (`Report.version`).
 
@@ -41,7 +42,10 @@ Repository root detection walks upward for `.git`; checks run relative to that r
 
 Each `sistrum check` writes:
 
-- **`.sistrum/report.json`** — machine-readable verdict, timestamp, and findings.
+- **`.sistrum/report.json`** — machine-readable verdict, timestamp, and findings (schema: [`schema/witness-report.schema.json`](../schema/witness-report.schema.json)).
 - **`.sistrum/report.md`** — human-readable summary for logs and artifacts.
+- **`.sistrum/report.sarif`** — SARIF 2.1.0 for GitHub Code Scanning (`tool.driver.name`: `sistrum`).
+
+Use `--format sarif` to print SARIF on stdout; the file is always written alongside the JSON and Markdown reports.
 
 Finding codes include manifest drift (`spec_file_removed`, `spec_content_changed`, …) and contract signals (`ensures_clause_removed`, `vacuous_ensures_suspected`, `proof_escape:…`). Severity `error` fails the verdict; `warning` can fail CI when strict mode is enabled.
