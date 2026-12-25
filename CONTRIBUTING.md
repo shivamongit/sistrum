@@ -22,6 +22,25 @@ Tests live under `tests/`. Add or update tests when you change witness behavior,
 
 Integration-style coverage uses fixtures under `fixtures/` (for example the witness happy path).
 
+Subprocess and end-to-end CLI checks live under `tests/integration/`.
+
+## Verification
+
+The Verifier role maintains a single local gate that mirrors the full quality bar:
+
+```bash
+bash scripts/verify-all.sh
+```
+
+This script runs, in order:
+
+1. `ruff check` on `sistrum` and `tests`
+2. `ruff format --check` on the same paths
+3. `pytest -q` (unit and integration tests)
+4. `python3 -m sistrum.cli check` against this repository’s dogfood baseline (`.sistrum/baseline.json`)
+
+CI runs the same script in the `verify-all` job on Ubuntu. Use it before you push when you touch the CLI, reports, or workflow wiring.
+
 ## Lint and format
 
 ```bash
