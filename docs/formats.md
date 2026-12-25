@@ -48,6 +48,27 @@ Produced by `sistrum check`. The in-memory type is `Report` with `version: 1`.
 | `created_at` | yes | ISO 8601 date-time | UTC timestamp when the check ran |
 | `verdict` | yes | `pass` \| `fail` | `fail` if any finding has severity `error` |
 | `findings` | yes | array | Zero or more findings (may be empty on pass) |
+| `strength` | no | object | Present when `sistrum check --strength` or `run_strength = true` in config |
+
+### `strength` object
+
+Emitted when strength measurement is enabled (opt-in). Does not change the witness `verdict` in Phase 3 scaffolding.
+
+| Field | Required | Type | Description |
+|-------|----------|------|-------------|
+| `backend` | yes | string | Backend id (`none`, `stub`, or a future external tool) |
+| `kill_rate` | no | number | Fraction of injected bugs caught, in `[0, 1]` when the backend produces a score |
+| `notes` | no | string | Human-readable backend status or fixture pointer |
+
+Configure via `sistrum.toml`:
+
+```toml
+run_strength = true
+strength_backend = "stub"
+strength_stub_fixture = "fixtures/strength_stub/ledger.json"
+```
+
+CLI: `sistrum check --strength --strength-backend stub --strength-stub-fixture <path>`.
 
 ### `findings[]` entries
 

@@ -80,6 +80,9 @@ Compare the working tree to the committed baseline: manifest drift plus optional
 | `--no-import-graph` | bool | `false` | Skip indirect import dependency heuristics |
 | `--validate-amendment-notes` | bool | config | Fail when baseline pins change vs git `HEAD` without fresh `notes` |
 | `--warn-as-error` | bool | config `warn_as_error` | Exit `1` if any finding has severity `warning` |
+| `--strength` | bool | config `run_strength` | Attach optional `strength` block to the witness report |
+| `--strength-backend` | `none` \| `stub` | config `strength_backend` | Backend for strength measurement (default `none`) |
+| `--strength-stub-fixture` | path | config `strength_stub_fixture` | JSON map of spec path → `kill_rate` for the stub backend |
 
 ### Exit codes
 
@@ -122,6 +125,9 @@ First match wins: `./sistrum.toml`, then `./.sistrum/config.toml`. CLI flags ove
 | `require_baseline_notes` | bool | `false` | `baseline record --require-notes` |
 | `with_closure` | bool | `false` | `baseline record --with-closure` |
 | `validate_amendment_notes` | bool | `false` | `check --validate-amendment-notes` |
+| `run_strength` | bool | `false` | `check --strength` |
+| `strength_backend` | string | — | `check --strength-backend` (`none`, `stub`) |
+| `strength_stub_fixture` | string | — | `check --strength-stub-fixture` |
 
 Example: [sistrum.toml](sistrum.toml).
 

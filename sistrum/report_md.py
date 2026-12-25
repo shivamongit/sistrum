@@ -5,6 +5,16 @@ from sistrum.check import Report
 
 def report_to_markdown(report: Report, *, title: str = "Sistrum witness report") -> str:
     lines = [f"## {title}", "", f"**Verdict:** `{report.verdict}`", ""]
+    if report.strength is not None:
+        s = report.strength
+        lines.append("### Specification strength")
+        lines.append("")
+        lines.append(f"- **Backend:** `{s.backend}`")
+        if s.kill_rate is not None:
+            lines.append(f"- **Kill rate:** `{s.kill_rate:.4f}`")
+        if s.notes:
+            lines.append(f"- **Notes:** {s.notes}")
+        lines.append("")
     if not report.findings:
         lines.append("_No findings._")
         return "\n".join(lines) + "\n"

@@ -8,15 +8,19 @@ from pathlib import Path
 from sistrum import __version__
 from sistrum.baseline import build_manifest, repo_root, write_manifest
 from sistrum.baseline_diff import compute_baseline_diff, format_baseline_diff
-from sistrum.check import check_against_baseline, write_report
+from sistrum.check import apply_strength, check_against_baseline, write_report
 from sistrum.config import (
     load_project_config,
     resolve_baseline_path,
+    resolve_run_strength,
     resolve_spec_roots,
+    resolve_strength_backend_name,
+    resolve_strength_stub_fixture_path,
     resolve_warn_as_error,
 )
 from sistrum.report_md import report_to_markdown
 from sistrum.report_sarif import report_to_sarif, write_sarif_report
+from sistrum.strength.backends import resolve_strength_backend
 
 
 def cmd_baseline_diff(args: argparse.Namespace) -> int:
@@ -81,6 +85,16 @@ def cmd_check(args: argparse.Namespace) -> int:
         scan_import_graph=not getattr(args, "no_import_graph", False),
         validate_amendment_notes=validate_amend,
     )
+    if resolve_run_strength(cfg, getattr(args, "strength", False)):
+        backend_name = resolve_strength_backend_name(cfg, getattr(args, "strength_backend", None))
+        fixture_path = resolve_strength_stub_fixture_path(
+            root, cfg, getattr(args, "strength_stub_fixture", None)
+        )
+        backend = resolve_strength_backend(
+            backend_name,
+            stub_fixture_path=fixture_path,
+        )
+        apply_strength(report, backend, root, manifest_path)
     write_report(report, report_path)
     (report_path.parent / "report.md").write_text(
         report_to_markdown(report),
@@ -191,6 +205,23 @@ def build_parser() -> argparse.ArgumentParser:
         "--warn-as-error",
         action="store_true",
         help="Exit 1 when warnings are present (strict CI)",
+    )
+    chk.add_argument(
+        "--strength",
+        action="store_true",
+        help="Run specification strength measurement and attach to report (opt-in)",
+    )
+    chk.add_argument(
+        "--strength-backend",
+        choices=("none", "stub"),
+        metavar="BACKEND",
+        help="Strength backend when --strength or run_strength is set (default: none)",
+    )
+    chk.add_argument(
+        "--strength-stub-fixture",
+        dest="strength_stub_fixture",
+        metavar="PATH",
+        help="JSON map of spec path → kill_rate for the stub backend",
     )
     chk.set_defaults(func=cmd_check)
 

@@ -20,6 +20,9 @@ class ProjectConfig:
     require_baseline_notes: bool = False
     with_closure: bool = False
     validate_amendment_notes: bool = False
+    run_strength: bool = False
+    strength_backend: str | None = None
+    strength_stub_fixture: str | None = None
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> ProjectConfig:
@@ -38,6 +41,15 @@ class ProjectConfig:
             require_baseline_notes=bool(data.get("require_baseline_notes", False)),
             with_closure=bool(data.get("with_closure", False)),
             validate_amendment_notes=bool(data.get("validate_amendment_notes", False)),
+            run_strength=bool(data.get("run_strength", False)),
+            strength_backend=(
+                str(data["strength_backend"]) if data.get("strength_backend") is not None else None
+            ),
+            strength_stub_fixture=(
+                str(data["strength_stub_fixture"])
+                if data.get("strength_stub_fixture") is not None
+                else None
+            ),
         )
 
 
@@ -140,3 +152,24 @@ def resolve_spec_roots(cfg: ProjectConfig, cli_roots: list[str] | None) -> tuple
 
 def resolve_warn_as_error(cfg: ProjectConfig, cli_warn_as_error: bool) -> bool:
     return cli_warn_as_error or cfg.warn_as_error
+
+
+def resolve_run_strength(cfg: ProjectConfig, cli_strength: bool) -> bool:
+    return cli_strength or cfg.run_strength
+
+
+def resolve_strength_backend_name(cfg: ProjectConfig, cli_backend: str | None) -> str:
+    if cli_backend:
+        return cli_backend
+    if cfg.strength_backend:
+        return cfg.strength_backend
+    return "none"
+
+
+def resolve_strength_stub_fixture_path(
+    root: Path, cfg: ProjectConfig, cli_fixture: str | None
+) -> Path | None:
+    rel = cli_fixture or cfg.strength_stub_fixture
+    if not rel:
+        return None
+    return root / rel
