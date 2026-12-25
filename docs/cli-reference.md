@@ -1,0 +1,106 @@
+# CLI reference
+
+Entry point: `sistrum` (see `sistrum --help`). All commands require a git working tree unless noted.
+
+## Global options
+
+| Flag | Description |
+|------|-------------|
+| `--version` | Print package version and exit `0` |
+| `--help` | Usage text and exit `0` |
+
+## `sistrum baseline record`
+
+Build a content-addressed manifest of `.rt` / `.antt` files under configured roots and write `baseline.json`.
+
+### Flags
+
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--roots` | list | Config `spec_roots`, else `specs` `src` `rattle` `lib` | Directories to scan (space-separated) |
+| `--output` | path | `.sistrum/baseline.json` or config `baseline_path` | Manifest output path |
+| `--notes` | string | — | Free-text approval note stored in the manifest |
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Manifest written successfully |
+| Non-zero | Not a git repository (`repo_root` failure) or other fatal error |
+
+### Artifacts
+
+| Path | Description |
+|------|-------------|
+| Path given by `--output` or config | Baseline manifest ([Formats](formats.md#baselinejson)) |
+
+Stdout prints: `Wrote baseline with N files → <path>`.
+
+---
+
+## `sistrum check`
+
+Compare the working tree to the committed baseline: manifest drift plus optional static contract scans.
+
+### Flags
+
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--baseline` | path | Config `baseline_path` or `.sistrum/baseline.json` | Baseline manifest to verify against |
+| `--report` | path | `.sistrum/report.json` | JSON report output path |
+| `--json` | bool | `false` | Shorthand for `--format json` on stdout |
+| `--format` | choice | `text` | Stdout: `text`, `json`, `markdown`, or `sarif` |
+| `--no-static` | bool | `false` | Skip static contract scans (manifest drift only) |
+| `--warn-as-error` | bool | config `warn_as_error` | Exit `1` if any finding has severity `warning` |
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Verdict `pass`, and (unless `--warn-as-error`) no warnings when strict mode applies |
+| `1` | Verdict `fail`, **or** warnings present with `--warn-as-error` / `warn_as_error = true` |
+
+Verdict is `fail` when any finding has severity `error`. Warnings alone keep verdict `pass` unless strict mode is enabled.
+
+### Artifacts
+
+Written relative to the repository root on every successful run (even when verdict is `fail`):
+
+| Path | Description |
+|------|-------------|
+| `.sistrum/report.json` | Witness report ([Formats](formats.md#reportjson)) — overridden by `--report` |
+| `.sistrum/report.md` | Markdown summary (sibling of JSON report directory) |
+| `.sistrum/report.sarif` | SARIF 2.1.0 export ([Formats](formats.md#sarif)) |
+
+Stdout follows `--format` / `--json`:
+
+- **text** — `Verdict:` line and one line per finding
+- **json** — Full report object
+- **markdown** — Same content as `report.md`
+- **sarif** — SARIF log JSON (file is still written)
+
+---
+
+## Configuration file
+
+First match wins: `./sistrum.toml`, then `./.sistrum/config.toml`. CLI flags override file values where both apply.
+
+| Key | Type | Default | CLI override |
+|-----|------|---------|--------------|
+| `spec_roots` | string array | `specs`, `src`, `rattle`, `lib` | `baseline record --roots` only |
+| `baseline_path` | string | `.sistrum/baseline.json` | `--output`, `--baseline` |
+| `warn_as_error` | bool | `false` | `check --warn-as-error` |
+| `ignore_paths` | string array | `()` | — (prefix exclude, no CLI flag) |
+
+Example: [sistrum.toml](sistrum.toml).
+
+---
+
+## Command summary
+
+| Command | Purpose |
+|---------|---------|
+| `sistrum baseline record` | Create or refresh approved baseline manifest |
+| `sistrum check` | Witness check against manifest + optional static scans |
+
+Subcommand help: `sistrum baseline --help`, `sistrum check --help`, `sistrum baseline record --help`.
