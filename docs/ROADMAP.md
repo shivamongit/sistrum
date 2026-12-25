@@ -31,9 +31,11 @@ Phases are ordered by user value and dependency. Each phase ends with tests gree
 
 ---
 
-## Phase 2 — Specification closure
+## Phase 2 — Specification closure (in progress)
 
 **Goal:** Catch indirect weakening beyond byte-level file diffs.
+
+Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.md) (Builder, Evaluator, Verifier, GitHub steward, Docs architect).
 
 | Deliverable | Description |
 |-------------|-------------|
