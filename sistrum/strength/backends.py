@@ -109,4 +109,3 @@ def resolve_strength_backend(
             )
         return StubMutationBackend({}, notes="Stub backend with no fixture file.")
     raise ValueError(f"unknown strength backend: {name!r} (expected none or stub)")
-
