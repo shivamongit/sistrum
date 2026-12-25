@@ -106,7 +106,7 @@ When the host supports MCP (see [`docs/mcp.md`](../../docs/mcp.md); server: **`s
 - Structured `report.json` findings without parsing stdout
 - CI-parity checks from editors that cannot spawn subprocesses freely
 
-Until MCP is documented, run the CLI commands above.
+Install `pip install 'sistrum[mcp]'` and wire `sistrum-mcp` per [`docs/mcp.md`](../../docs/mcp.md). Use CLI when the host has no MCP.
 
 ## Quick finding reference
 
