@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "created_at": "2026-12-25T21:39:59.203737+00:00",
+  "git": {
+    "commit": "8cba7f8133a2923aea60a743dbe69268d4424194",
+    "branch": "cursor/phase1-dogfood-47cd"
+  },
+  "roots": [
+    "examples/specs"
+  ],
+  "files": [
+    {
+      "path": "examples/specs/vacuous_ensures.rt",
+      "sha256": "5c0a71159c90034d8a7e113e2574262cee7a0d91f8e5b02972fa452e83b3788d"
+    },
+    {
+      "path": "examples/specs/withdraw_strong.rt",
+      "sha256": "b866e6676b8a3d786e6e92e3958106082a980f228e07df829a751e42797bcf6d"
+    },
+    {
+      "path": "examples/specs/withdraw_weakened.rt",
+      "sha256": "425e1d57f82aada5c852950ab38f76f4a66c275777ae21f2b5fe180e605b7b6c"
+    }
+  ],
+  "notes": "approved example contracts"
+}
