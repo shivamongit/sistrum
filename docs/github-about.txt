@@ -1,0 +1,10 @@
+# Paste into GitHub repo → Settings → General → About
+
+Description (short):
+Approved-contract witness for Rattle: pin reviewed .rt/.antt specs and fail CI on drift before you trust a green proof.
+
+Website:
+https://github.com/shivamongit/sistrum#readme
+
+Topics (suggested):
+rattle, formal-verification, specification, static-analysis, github-actions, python

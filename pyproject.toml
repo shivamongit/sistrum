@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "sistrum"
 version = "0.1.0"
-description = "Approved-contract witness for Rattle — detect specification drift before trusted proved builds."
+description = "Specification assurance for Rattle: pin reviewer-approved contracts and catch drift, weakening, and helper changes in CI before a green proof is trusted."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

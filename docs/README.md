@@ -1,6 +1,10 @@
 # Sistrum documentation
 
-Sistrum pins and verifies Rattle specification baselines in git-backed repositories. Use these guides in order, or jump to a reference page.
+Sistrum pins and verifies Rattle specification baselines in git-backed repositories.
+
+**Problem in one line:** Rattle proves code matches spec; Sistrum proves the spec files are still what reviewers pinned—so agents cannot “fix” proofs by weakening contracts unnoticed.
+
+The repository [README](../README.md) has the full problem table, solution diagram, and quick start.
 
 ## Start here
 

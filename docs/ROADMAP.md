@@ -50,9 +50,11 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 
 ---
 
-## Phase 3 — Specification strength
+## Phase 3 — Specification strength (in progress)
 
 **Goal:** Measure whether contracts exclude realistic bugs.
+
+Parallel work: [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.md) — Builder (`--strength` backend).
 
 | Deliverable | Description | Status |
 |-------------|-------------|--------|
@@ -64,9 +66,11 @@ Parallel work is tracked in [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.
 
 ---
 
-## Phase 4 — Agent ergonomics
+## Phase 4 — Agent ergonomics (in progress)
 
 **Goal:** Coding agents adopt the witness loop by default.
+
+Parallel work: MCP server (`sistrum/mcp/`), `skills/sistrum/SKILL.md`, `docs/agent-workflow.md`.
 
 | Deliverable | Description |
 |-------------|-------------|
