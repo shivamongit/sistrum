@@ -95,7 +95,7 @@ Typical flow for an agent skill or custom instructions:
 
 ```bash
 pip install -e ".[mcp]"
-python -m pytest tests/mcp/test_smoke.py -q
+python -m pytest tests/mcp_server/test_smoke.py -q
 ```
 
 CI runs the same tests in the **`mcp-smoke`** workflow job when `mcp` is installed.
