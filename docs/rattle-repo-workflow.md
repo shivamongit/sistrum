@@ -70,6 +70,35 @@ While developing Sistrum in its own repository, reference the local action:
 
 The action uploads `.sistrum/report.json` and `.sistrum/report.md` as workflow artifacts when present.
 
+### Pull request comment
+
+To surface the witness report on pull requests, add the [witness-comment](https://github.com/shivamongit/sistrum/tree/main/.github/actions/witness-comment) action after the witness check step. The workflow needs permission to comment on pull requests:
+
+```yaml
+name: Sistrum witness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivamongit/sistrum/.github/actions/witness@main
+        with:
+          warn-as-error: "false"
+      - uses: shivamongit/sistrum/.github/actions/witness-comment@main
+```
+
+The comment action runs only on `pull_request` events, uses `if: always()` so failures still post when a report exists, and upserts a single collapsible comment per PR (marker `<!-- sistrum-witness -->`). Optional input `report-path` defaults to `.sistrum/report.md`.
+
 ## Amending an approved baseline
 
 Specification changes should be deliberate and reviewed:
