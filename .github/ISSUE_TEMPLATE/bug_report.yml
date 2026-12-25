@@ -1,0 +1,80 @@
+name: Bug report
+description: Report incorrect behavior, false positives/negatives, or CI integration problems
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. For **questions about usage or Rattle integration**, prefer [GitHub Discussions](https://github.com/shivamongit/sistrum/discussions) or see [SUPPORT.md](https://github.com/shivamongit/sistrum/blob/main/SUPPORT.md).
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: Sistrum reported X when Y should have happened…
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, minimal files, or a link to a branch/commit if possible.
+      placeholder: |
+        1. pip install -e ".[dev]"
+        2. sistrum check --baseline .sistrum/baseline.json
+        3. …
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Sistrum version
+      description: Output of `sistrum --version` or git commit SHA you installed from.
+      placeholder: 0.1.0 or abc1234
+    validations:
+      required: true
+
+  - type: dropdown
+    id: python
+    attributes:
+      label: Python version
+      options:
+        - "3.10"
+        - "3.11"
+        - "3.12"
+        - "3.13"
+        - other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: context
+    attributes:
+      label: Where did this happen?
+      options:
+        - Local CLI (`sistrum check` / `baseline record`)
+        - This repository's CI (witness job)
+        - Consumer Rattle repo using the witness GitHub Action
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or report excerpt
+      description: Paste relevant terminal output, `.sistrum/report.json` snippet, or workflow log lines. Redact secrets and private paths.
+      render: shell
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for duplicates.
+          required: true

@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a new capability, scan, report field, or integration improvement
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas are welcome. Please describe the **witness / baseline** problem you are trying to solve—not only a preferred API shape.
+
+        See [docs/ROADMAP.md](https://github.com/shivamongit/sistrum/blob/main/docs/ROADMAP.md) for planned phases. For general questions, use [Discussions](https://github.com/shivamongit/sistrum/discussions) or [SUPPORT.md](https://github.com/shivamongit/sistrum/blob/main/SUPPORT.md).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What contract-drift or approval workflow gap does this address?
+      placeholder: Today we cannot detect … when …
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should Sistrum behave? Include CLI flags, report codes, or CI changes if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, manual review steps, or simpler approaches you considered.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Baseline manifest / drift detection
+        - Static scans (ensures, vacuity, proof escapes)
+        - Reports (JSON, Markdown, SARIF)
+        - GitHub Action / CI
+        - Documentation / corpus
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a PR if the approach is agreed.
+          required: false
