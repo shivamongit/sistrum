@@ -66,17 +66,16 @@ Parallel work: [`docs/AGENT-ORCHESTRATION.md`](AGENT-ORCHESTRATION.md) — Build
 
 ---
 
-## Phase 4 — Agent ergonomics (in progress)
+## Phase 4 — Agent ergonomics (shipped on `main`)
 
 **Goal:** Coding agents adopt the witness loop by default.
-
-Parallel work: MCP server (`sistrum/mcp/`) still in flight; skill + workflow docs shipped.
 
 | Deliverable | Description | Status |
 |-------------|-------------|--------|
 | Agent Skill | `skills/sistrum/SKILL.md` — pin → implement → check → amend | Done |
 | Agent workflow | `docs/agent-workflow.md` — loop, failure codes, MCP guidance | Done |
-| MCP tools | `witness_check`, `baseline_record` (stdio server) | Planned |
+| MCP tools | `sistrum-mcp`: `witness_check`, `baseline_record`, `baseline_diff` | Done |
+| MCP docs | `docs/mcp.md` + CI `mcp-smoke` job | Done |
 | Editor snippets | Baseline amend checklist in `docs/` | Done (`agent-workflow.md`) |
 
 **Exit criteria:** Skill documented; MCP smoke test in CI.

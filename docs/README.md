@@ -22,6 +22,7 @@ The repository [README](../README.md) has the full problem table, solution diagr
 | [Architecture](architecture.md) | System context, modules, trust boundaries, extensions |
 | [Formal specification](formal-spec.md) | Specification surface, weakening, witness soundness, closure |
 | [Threat model](THREAT-MODEL.md) | Agent adversary, in-scope vs out-of-scope mitigations |
+| [MCP server](mcp.md) | `sistrum-mcp` stdio tools (`witness_check`, `baseline_record`, `baseline_diff`) |
 | [Example `sistrum.toml`](sistrum.toml) | Project configuration template |
 
 ## Project meta

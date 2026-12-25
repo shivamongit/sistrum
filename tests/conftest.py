@@ -5,6 +5,8 @@ import pytest
 
 from sistrum.baseline import build_manifest, write_manifest
 
+pytest_plugins = ["tests.integration.conftest"]
+
 FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "witness_happy"
 
 

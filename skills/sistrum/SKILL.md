@@ -101,7 +101,7 @@ bash scripts/verify-all.sh
 
 Prefer **CLI** in shell-capable agents (`sistrum check`, `sistrum baseline record`).
 
-When an MCP server is wired (see [`docs/mcp.md`](../../docs/mcp.md) — **TBD** until shipped), use MCP for:
+When the host supports MCP (see [`docs/mcp.md`](../../docs/mcp.md); server: **`sistrum-mcp`**), prefer MCP for:
 
 - Structured `report.json` findings without parsing stdout
 - CI-parity checks from editors that cannot spawn subprocesses freely

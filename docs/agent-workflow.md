@@ -105,7 +105,7 @@ Canonical definitions: [`formats.md#finding-codes`](formats.md#finding-codes).
 | Local pre-push | Structured findings for tool routing |
 | CI (`witness` action) | Repeated check without re-parsing stdout |
 
-Planned tools: `witness_check`, `baseline_record` (stdio server). Protocol, install, and schema: **[`docs/mcp.md`](mcp.md) (TBD)** — until that document exists, agents MUST use the CLI commands in [`cli-reference.md`](cli-reference.md).
+MCP tools: `witness_check`, `baseline_record`, `baseline_diff` via **`sistrum-mcp`** (stdio). Install and client config: [`docs/mcp.md`](mcp.md). When MCP is unavailable, use CLI commands in [`cli-reference.md`](cli-reference.md).
 
 ## Snippets
 
