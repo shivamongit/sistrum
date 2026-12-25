@@ -39,9 +39,13 @@ def scan_source(path: str, text: str) -> ContractScan:
     # Detect ensures { ... result ≡ result ... } style tautologies (simplified).
     for m in re.finditer(r"ensures\s*\{([^}]+)\}", text, re.DOTALL):
         body = m.group(1)
-        if re.search(r"≡\s*result", body) and body.count("≡") >= 2 and (
-            re.search(r"result\s*\.now\s*≡\s*result\s*\.now", body)
-            or "≡result" in body.replace(" ", "")
+        if (
+            re.search(r"≡\s*result", body)
+            and body.count("≡") >= 2
+            and (
+                re.search(r"result\s*\.now\s*≡\s*result\s*\.now", body)
+                or "≡result" in body.replace(" ", "")
+            )
         ):
             flags.append("tautology_ensures_suspected")
 
@@ -54,4 +58,6 @@ def scan_source(path: str, text: str) -> ContractScan:
 
 
 def extract_ensures_blocks(text: str) -> list[str]:
-    return [m.group(0) for m in re.finditer(r"ensures\s*(?:\([^)]*\))?\s*\{[^}]*\}", text, re.DOTALL)]
+    return [
+        m.group(0) for m in re.finditer(r"ensures\s*(?:\([^)]*\))?\s*\{[^}]*\}", text, re.DOTALL)
+    ]

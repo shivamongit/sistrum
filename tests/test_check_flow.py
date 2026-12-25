@@ -6,7 +6,9 @@ from sistrum.check import check_against_baseline
 
 
 def _git(cmd: list[str], cwd: Path) -> None:
-    subprocess.check_call(["git", *cmd], cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(
+        ["git", *cmd], cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
 
 
 def test_baseline_drift(tmp_path: Path) -> None:

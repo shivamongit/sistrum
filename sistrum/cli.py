@@ -8,6 +8,7 @@ from pathlib import Path
 from sistrum import __version__
 from sistrum.baseline import build_manifest, default_manifest_path, repo_root, write_manifest
 from sistrum.check import check_against_baseline, write_report
+from sistrum.report_md import report_to_markdown
 
 
 def cmd_baseline_record(args: argparse.Namespace) -> int:
@@ -26,8 +27,18 @@ def cmd_check(args: argparse.Namespace) -> int:
     report_path = Path(args.report) if args.report else root / ".sistrum" / "report.json"
     report = check_against_baseline(root, manifest_path, scan_contracts=not args.no_static)
     write_report(report, report_path)
+    (report_path.parent / "report.md").write_text(
+        report_to_markdown(report),
+        encoding="utf-8",
+    )
 
     if args.json:
+        args.format = "json"
+
+    fmt = "json" if args.json else args.format
+    if fmt == "markdown":
+        print(report_to_markdown(report))
+    elif fmt == "json":
         print(json.dumps(report.to_dict(), indent=2))
     else:
         print(f"Verdict: {report.verdict}")
@@ -36,6 +47,8 @@ def cmd_check(args: argparse.Namespace) -> int:
             print(f"  [{f.severity}] {f.code}{loc}: {f.message}")
 
     if report.verdict == "fail":
+        return 1
+    if args.warn_as_error and any(f.severity == "warning" for f in report.findings):
         return 1
     return 0
 
@@ -52,7 +65,9 @@ def build_parser() -> argparse.ArgumentParser:
     base = sub.add_parser("baseline", help="Manage approved specification baselines")
     base_sub = base.add_subparsers(dest="baseline_cmd", required=True)
 
-    rec = base_sub.add_parser("record", help="Record current .rt / .antt files into a baseline manifest")
+    rec = base_sub.add_parser(
+        "record", help="Record current .rt / .antt files into a baseline manifest"
+    )
     rec.add_argument(
         "--roots",
         nargs="+",
@@ -66,7 +81,18 @@ def build_parser() -> argparse.ArgumentParser:
     chk.add_argument("--baseline", help="Path to baseline.json")
     chk.add_argument("--report", help="Write JSON report (default: .sistrum/report.json)")
     chk.add_argument("--json", action="store_true", help="Print full JSON report to stdout")
+    chk.add_argument(
+        "--format",
+        choices=("text", "json", "markdown"),
+        default="text",
+        help="Stdout format (json flag is shorthand for --format json)",
+    )
     chk.add_argument("--no-static", action="store_true", help="Skip static contract scans")
+    chk.add_argument(
+        "--warn-as-error",
+        action="store_true",
+        help="Exit 1 when warnings are present (strict CI)",
+    )
     chk.set_defaults(func=cmd_check)
 
     return p

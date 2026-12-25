@@ -9,4 +9,5 @@ build/
 *.egg-info/
 .eggs/
 .sistrum/report.json
+.sistrum/report.md
 *.sarif

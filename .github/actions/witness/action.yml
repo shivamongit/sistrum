@@ -1,0 +1,55 @@
+name: Sistrum witness check
+description: Compare Rattle specification files to a committed Sistrum baseline manifest
+inputs:
+  baseline:
+    description: Path to baseline manifest
+    required: false
+    default: .sistrum/baseline.json
+  warn-as-error:
+    description: Fail the step on warnings
+    required: false
+    default: "false"
+  sistrum-ref:
+    description: Git ref when installing sistrum from GitHub (consumer repos)
+    required: false
+    default: main
+  python-version:
+    description: Python version
+    required: false
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install sistrum
+      shell: bash
+      run: |
+        set -euo pipefail
+        ws="${{ github.workspace }}"
+        if [ -f "$ws/pyproject.toml" ] && grep -q '^name = "sistrum"' "$ws/pyproject.toml"; then
+          pip install -e "$ws"
+        else
+          pip install "git+https://github.com/shivamongit/sistrum.git@${{ inputs.sistrum-ref }}"
+        fi
+    - name: Witness check
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p .sistrum
+        ARGS=(check --baseline "${{ inputs.baseline }}")
+        if [ "${{ inputs.warn-as-error }}" = "true" ]; then
+          ARGS+=(--warn-as-error)
+        fi
+        sistrum "${ARGS[@]}"
+    - name: Upload witness report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: sistrum-report
+        path: |
+          .sistrum/report.json
+          .sistrum/report.md
+        if-no-files-found: ignore

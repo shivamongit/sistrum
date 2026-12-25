@@ -73,6 +73,12 @@ Rattle proved build (unchanged)
 
 Pair Sistrum with your proved-build command and with ecosystem mutation tools when you need deeper specification strength.
 
+## CI and GitHub Actions
+
+Reusable action: [`.github/actions/witness`](.github/actions/witness/action.yml).
+
+Step-by-step for Rattle repositories: [`docs/rattle-repo-workflow.md`](docs/rattle-repo-workflow.md).
+
 ## Status
 
 Early alpha. Static analysis is conservative and regex-based; sophisticated semantic weakenings need future backends.
