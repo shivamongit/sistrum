@@ -48,6 +48,18 @@ jobs:
       - name: Run verify-all
         run: bash scripts/verify-all.sh
 
+  mcp-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install with MCP extra
+        run: pip install -e ".[dev,mcp]"
+      - name: MCP smoke tests
+        run: python -m pytest tests/mcp -q
+
   validate-schema:
     runs-on: ubuntu-latest
     steps:
