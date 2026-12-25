@@ -1,0 +1,26 @@
+name: Sync repository About
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/github-about.txt
+      - scripts/sync-github-about.py
+      - .github/workflows/repo-about.yml
+  workflow_dispatch:
+
+permissions:
+  administration: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply docs/github-about.txt to GitHub About
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync-github-about.py

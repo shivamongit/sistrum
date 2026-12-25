@@ -33,6 +33,7 @@ The repository [README](../README.md) has the full problem table, solution diagr
 | [Agent orchestration](AGENT-ORCHESTRATION.md) | Parallel agent roles on this repo |
 | [Agent workflow](agent-workflow.md) | Witness loop for consumer/contributor agents |
 | [CONTRIBUTING](../CONTRIBUTING.md) | Style, tests, pull requests |
+| [GitHub About](github-about.txt) | Repo description, homepage, and topics (synced by CI) |
 
 ## Schemas (machine-readable)
 
